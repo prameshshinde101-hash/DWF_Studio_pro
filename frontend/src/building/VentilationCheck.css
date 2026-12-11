@@ -1,0 +1,44 @@
+.pa-vent-check > summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.pa-vent-check > p {
+  margin: 12px 0;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.pa-vent-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 12px;
+}
+
+.pa-vent-fields label {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: .82rem;
+}
+
+.pa-vent-fields input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.pa-vent-fields input[aria-invalid=true] { border-color: var(--warning); }
+.pa-vent-fields small { color: var(--warning); }
+.pa-vent-check .pa-vent-result {
+  padding-left: 12px;
+  border-left: 2px solid var(--accent2);
+  color: var(--text-primary);
+}

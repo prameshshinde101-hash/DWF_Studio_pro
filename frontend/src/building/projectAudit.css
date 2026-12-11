@@ -1,0 +1,185 @@
+.project-audit {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.project-audit .pa-heading {
+  margin-bottom: 18px;
+}
+
+.project-audit .pa-heading p,
+.project-audit .pa-observations p,
+.project-audit .pa-evidence p,
+.project-audit .pa-method p,
+.project-audit .pa-action,
+.project-audit .pa-empty {
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.project-audit .pa-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.project-audit .pa-left {
+  display: grid;
+  min-width: 0;
+  gap: 20px;
+}
+
+.project-audit .pa-score small {
+  font-size: 0.52em;
+}
+
+.project-audit .pa-domain {
+  display: grid;
+  align-content: center;
+  min-height: 66px;
+  border: 1px solid transparent;
+  color: var(--accent2);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.project-audit .pa-domain:nth-child(4n + 1) { color: var(--accent3); }
+.project-audit .pa-domain:nth-child(4n) { color: var(--warning); }
+.project-audit .pa-domain .mini-score-lbl { color: var(--text-secondary); }
+.project-audit .pa-domain[aria-pressed=true],
+.project-audit .pa-domain:hover {
+  border-color: var(--accent2);
+  background: var(--bg-secondary);
+}
+
+.project-audit :is(button, summary, a, select, input):focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 3px;
+}
+
+.project-audit .pa-method,
+.project-audit .pa-observations details {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+
+.project-audit :is(.pa-method, .pa-observations, .pa-editor) summary,
+.project-audit .pa-method a,
+.project-audit .pa-clear {
+  color: var(--accent2);
+  cursor: pointer;
+}
+
+.project-audit .pa-method p { margin-top: 8px; }
+.project-audit .pa-observations ul {
+  display: grid;
+  gap: 12px;
+  padding-left: 1.15rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.project-audit .pa-observations li::marker { color: var(--accent2); }
+.project-audit .pa-observations li strong {
+  display: block;
+  color: var(--text-primary);
+}
+
+.project-audit .pa-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.project-audit .pa-controls label {
+  display: grid;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.project-audit .pa-controls select {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.project-audit .pa-clear {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+}
+
+.project-audit .pa-count {
+  margin: 12px 0 2px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.project-audit .pa-finding { border-bottom: 1px solid var(--border); }
+.project-audit .pa-finding:last-child { border-bottom: 0; }
+.project-audit .pa-finding > summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.project-audit .pa-finding > summary::-webkit-details-marker { display: none; }
+.project-audit .pa-finding .sev-badge,
+.project-audit .rec-cat { text-transform: uppercase; }
+.project-audit .pa-summary-text { display: grid; flex: 1; gap: 3px; }
+.project-audit .pa-action { font-size: 0.85rem; }
+.project-audit .pa-chevron {
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.project-audit .pa-finding[open] .pa-chevron { transform: rotate(90deg); }
+.project-audit .pa-evidence {
+  margin: 0 0 14px;
+  padding: 8px 14px;
+  border-left: 2px solid var(--accent2);
+  background: var(--bg-secondary);
+  font-size: 0.85rem;
+}
+.project-audit .pa-evidence :is(h4,p,ul,button) { margin: 6px 0; }
+.project-audit .pa-evidence ul { padding: 0; list-style: none; }
+.project-audit .pa-evidence li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+}
+.project-audit .pa-known,
+.project-audit .pa-needed {
+  flex: 0 0 4.2rem;
+  font-size: 0.76rem;
+}
+.project-audit .pa-known { color: var(--accent3); }
+.project-audit .pa-needed { color: var(--warning); }
+.project-audit .pa-evidence button + button { margin-left: 8px; }
+.project-audit .pa-note { margin-top: 20px; }
+.project-audit :is(#pa-recommendations, .pa-editor summary) { scroll-margin-top: 100px; }
+
+@media (max-width: 780px) {
+  .project-audit .pa-grid { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+  .project-audit .pa-left { display: contents; }
+  .project-audit .pa-score-card { order: 1; }
+  .project-audit .pa-editor { order: 2; }
+  .project-audit .pa-recs { order: 3; }
+  .project-audit .pa-observations { order: 4; }
+  .project-audit :is(.score-card, .recommendations-card) { padding: 16px; }
+  .project-audit .pa-finding > summary { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-audit .pa-ring .prog-circle { transition: none; }
+}

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DWF STUDIO PRO</title>
+  <script>
+    const studio = location.protocol === 'file:' ? './frontend/index.html' : '/studio/';
+    location.replace(studio + location.search + location.hash);
+  </script>
+</head>
+<body><a href="./frontend/index.html">Open DWF Studio</a></body>
+</html>

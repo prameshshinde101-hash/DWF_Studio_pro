@@ -1,0 +1,119 @@
+.building-analysis {
+  --ba-ink:var(--shell-ink,#e8eef1);
+  --ba-muted:var(--shell-muted,#b6c5ca);
+  --ba-line:var(--shell-border,#394a50);
+  --ba-paper:var(--shell-panel,#1b282e);
+  --ba-wash:var(--shell-bg,#111b21);
+  --ba-active:var(--shell-accent,#8ddbc9);
+  color:var(--ba-ink);
+  min-width:0;
+}
+.ba-panel { background:var(--ba-paper); border:1px solid var(--ba-line); border-radius:14px; padding:clamp(16px,2.5vw,32px); }
+.ba-heading,.ba-summary,.ba-actions,.ba-pager,.ba-filters,.ba-ask,.ba-suggestions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.ba-heading { justify-content:space-between; align-items:flex-start; margin-bottom:22px; }
+.ba-heading h2 { margin:0; color:var(--ba-ink); font-size:clamp(20px,2vw,29px); line-height:1.25; font-weight:660; letter-spacing:-.025em; }
+.ba-heading p,.ba-panel p {color:var(--ba-muted);font-size:14px;line-height:1.58;margin:6px 0 0;}
+.ba-panel h3 { font-size:16px; font-weight:650; margin:18px 0 10px; }
+.ba-panel button,.ba-panel input,.ba-panel select { font:inherit; line-height:1.3; color:var(--ba-ink); background:var(--ba-paper); border:1px solid var(--ba-line); border-radius:7px; padding:8px 11px; }
+.ba-panel button {cursor:pointer;font-size:13px;font-weight:600;}
+.ba-panel button:hover:not(:disabled) {border-color:var(--ba-active);color:var(--ba-active);}
+.ba-panel button:focus-visible,.ba-panel input:focus-visible,.ba-panel select:focus-visible {outline:2px solid var(--ba-active);outline-offset:2px;}
+.ba-panel button:disabled {opacity:.5;cursor:default;}
+.ba-panel label { display:flex; flex-direction:column; gap:5px; color:var(--ba-muted); font-size:12px; }
+.ba-panel .ba-number {width:100px;max-width:100%;font-variant-numeric:tabular-nums;}
+.ba-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 18px;}
+.ba-metric {background:var(--ba-wash);border:1px solid var(--ba-line);padding:15px;border-radius:9px;min-width:0;}
+.ba-metric small,.ba-summary small {display:block;color:var(--ba-muted);font-size:12px;}
+.ba-metric strong,.ba-summary strong {display:block;overflow-wrap:anywhere;font-size:clamp(20px,2.1vw,30px);font-variant-numeric:tabular-nums;font-weight:650;line-height:1.25;margin:4px 0;}
+.ba-metric span {color:var(--ba-muted);font-size:12px;}
+.ba-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,56px);}
+.ba-columns dl {display:grid;grid-template-columns:1fr auto;gap:8px;font-size:14px;}
+.ba-columns dt {color:var(--ba-muted);}
+.ba-columns dd {margin:0;text-align:right;}
+.ba-bar-line {display:grid;grid-template-columns:95px 1fr 50px;gap:8px;align-items:center;font-size:13px;margin:6px 0;}
+.ba-bar-line progress {width:100%;height:7px;accent-color:var(--ba-active);}
+.ba-bar-line b {text-align:right;}
+.ba-table-box {overflow:auto;max-width:100%;border:1px solid var(--ba-line);border-radius:8px;margin:14px 0;}
+.ba-table-box table {width:100%;border-collapse:collapse;line-height:1.4;font-size:13px;font-variant-numeric:tabular-nums;}
+.ba-table-box th,.ba-table-box td {text-align:left;vertical-align:top;padding:10px 12px;}
+.ba-table-box th {background:var(--ba-wash);color:var(--ba-muted);font-weight:620;white-space:nowrap;}
+.ba-table-box td {border-top:1px solid var(--ba-line);}
+.ba-table-box td small {display:block;color:var(--ba-muted);}
+.ba-pager {justify-content:flex-end;}
+.ba-pager span {margin-right:auto;color:var(--ba-muted);font-size:13px;}
+.ba-panel .ba-note,.ba-check {border-left:3px solid var(--ba-line);padding:8px 12px;margin:12px 0;font-size:13px;}
+.ba-check p {margin:3px 0;}
+.ba-panel ul {padding-left:20px;margin:8px 0;list-style:disc;}
+.ba-panel li,.ba-panel summary {font-size:13px;line-height:1.55;margin:4px 0;}
+.ba-panel details {margin:14px 0;}
+.ba-panel summary {color:var(--ba-active);cursor:pointer;}
+.ba-summary {justify-content:space-between;background:var(--ba-wash);padding:14px 16px;border-radius:8px;}
+.ba-summary span {font-size:14px;}
+.ba-ask {align-items:flex-end;margin-top:14px;}
+.ba-ask label {flex:1;min-width:170px;}
+.ba-history {max-height:480px;overflow:auto;}
+.ba-history>div {border-top:1px solid var(--ba-line);margin-top:12px;padding:12px 0 0;font-size:14px;}
+.ba-actions {margin-top:18px;}
+@media(max-width:680px) {
+  .ba-metrics,.ba-columns {grid-template-columns:1fr;}
+  .ba-metric {padding:10px 13px;}
+  .ba-metric strong {font-size:21px;}
+  .ba-heading {margin-bottom:15px;}
+}
+
+.ba-overview-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+.ba-info {padding:20px;font-size:.85rem;}
+.ba-info > div,.ba-included > div {display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid var(--border);}
+.ba-info dt {color:var(--text-muted);}
+.ba-info dd {flex:0 1 56%;overflow-wrap:anywhere;}
+.building-analysis .stat-value {overflow-wrap:anywhere;}
+.ba-panel {padding:0;border:0;background:transparent;}
+.ba-panel .section-title {font-size:1rem;letter-spacing:normal;font-weight:700;}
+.ba-panel .ba-heading {margin-bottom:16px;}
+.ba-dossier {max-width:640px;margin:auto;}
+.ba-dossier h3 {font-size:1.3rem;font-weight:700;}
+.ba-dossier p {margin:8px 0 20px;color:var(--text-secondary);font-size:.9rem;}
+.ba-included {padding:16px;text-align:left;border-radius:10px;background:var(--bg-secondary);font-size:.85rem;color:var(--text-muted);}
+.ba-included span {color:var(--accent3);white-space:nowrap;}
+.ba-info > div:last-child,.ba-included > div:last-child {border:0;}
+.ba-exchange {display:grid;gap:14px;}
+.ba-suggestions {margin-top:14px;}
+.building-analysis .element-card {margin:0;padding:16px;background:var(--bg-card);}
+.building-analysis .element-card summary {list-style:none;color:var(--text-primary);}
+.building-analysis .element-card strong,.building-analysis .elem-dims {display:block;overflow-wrap:anywhere;}
+.building-analysis .element-card summary::-webkit-details-marker {display:none;}
+.building-analysis .element-card summary:focus-visible {outline:2px solid var(--ba-active);outline-offset:4px;border-radius:3px;}
+.building-analysis .element-flag {display:inline-flex;vertical-align:-.12em;margin-left:.4em;color:var(--warning);}
+.building-analysis .element-layer {display:block;margin-top:3px;color:var(--text-secondary);font-size:.75rem;overflow-wrap:anywhere;}
+.building-analysis .element-details {border-top:1px solid var(--border);margin-top:10px;padding-top:7px;cursor:auto;}
+.building-analysis .element-details p {font-size:.8rem;overflow-wrap:anywhere;}
+.building-analysis .element-flag-list {margin:2px 0 10px;padding:0;list-style:none;}
+.building-analysis .element-flag-list li + li {margin-top:9px;}
+.building-analysis .element-flag-list strong {color:var(--warning);}
+.building-analysis .element-flag-list p {margin-top:2px;}
+.ba-panel .element-flag-filter {align-self:flex-end;flex-direction:row;align-items:center;gap:7px;padding:8px 0;cursor:pointer;}
+.ba-panel .element-flag-filter input {accent-color:var(--ba-active);cursor:pointer;}
+.ba-filters,.ba-pager {margin:14px 0;}
+.building-analysis .cost-layout .chart-card + .chart-card,.building-analysis .cost-layout .ba-panel {margin-top:20px;}
+.ba-chart {position:relative;height:255px;}
+.building-analysis .ba-check {background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:15px;}
+.building-analysis .ba-table-box {background:var(--bg-card);}
+.timeline-header-card label,.timeline-header-card p {color:var(--text-secondary);font-size:.85rem;}
+.timeline-header-card input {color:var(--text-primary);background:var(--bg-card);border:1px solid var(--border);border-radius:7px;width:65px;padding:6px;}
+@media(max-width:760px){.ba-overview-pair,.building-analysis .cost-layout {grid-template-columns:1fr;}.ba-chart{height:200px;}}
+
+.ba-recommendations {padding:0;margin-bottom:12px;}
+.ba-recommendations .rec-item {padding:14px 16px;}
+.ba-overview-pair .section-title,.ba-dossier .section-title {margin-bottom:12px;}
+
+.dashboard-grid button.stat-card {text-align:left;}
+
+.ba-construction-cost .budget-controls {margin:28px 0 14px;}
+.ba-construction-cost .budget-area {display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.ba-construction-cost .budget-area label {min-width:200px;}
+.ba-construction-cost .budget-subtotal {display:flex;justify-content:space-between;gap:10px;padding-top:12px;font-size:.85rem;color:var(--text-secondary);}
+.ba-construction-cost .budget-group th {color:var(--text-primary);background:var(--bg-secondary);}
+.ba-construction-cost .ba-table-box td:last-child {min-width:230px;}
+.ba-construction-cost .budget-entered {border-color:var(--accent2);}
+.ba-construction-cost .budget-reset {margin-top:12px;}
+.ba-construction-cost .cost-cat {min-width:0;flex:1;}

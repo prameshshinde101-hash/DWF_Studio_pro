@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  code, kbd, samp, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom scrollbars for technical CAD look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0284c7;
+}
+
+.cad-grid-pattern {
+  background-size: 30px 30px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.studio-shell {
+  --shell-ink: #192d32;
+  --shell-muted: #50666b;
+  --shell-panel: #fff;
+  --shell-bg: #f2f5f5;
+  --shell-border: #d5dfe0;
+  --shell-accent: #0b7067;
+  --shell-active: #e8f4f0;
+  min-height: 100dvh;
+  background: var(--shell-bg);
+  color: var(--shell-ink);
+  font-family: Inter, "Helvetica Neue", system-ui, sans-serif;
+}
+.studio-shell[data-theme="dark"] {
+  --shell-ink: #ecf4f3;
+  --shell-muted: #b2c2c4;
+  --shell-panel: #1b282e;
+  --shell-bg: #111b21;
+  --shell-border: #394a50;
+  --shell-accent: #8ddbc9;
+  --shell-active: #203c39;
+}
+.studio-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 8px max(20px, calc((100% - 1428px) / 2));
+  gap: clamp(20px, 4vw, 64px);
+  border-bottom: 1px solid var(--shell-border);
+  background: var(--shell-panel);
+}
+.studio-brand, .studio-nav, .studio-head-actions, .studio-upload, .studio-theme, .studio-mark {
+  display: flex;
+  align-items: center;
+}
+.studio-brand {
+  flex: none;
+  gap: 10px;
+  font-size: 20px;
+  color: var(--shell-ink);
+  font-weight: 730;
+  letter-spacing: -.055em;
+}
+.studio-brand strong { font-weight: 450; }
+.studio-mark {
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #fff;
+  background: #0b7067;
+  border-radius: 9px;
+}
+.studio-nav { gap: 4px; }
+.studio-nav a, .studio-upload, .studio-theme {
+  min-height: 38px;
+  padding: 9px 13px;
+  border-radius: 7px;
+  color: var(--shell-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 580;
+  white-space: nowrap;
+  transition: color .15s, background-color .15s;
+}
+.studio-nav a:hover, .studio-upload:hover, .studio-theme:hover { color: var(--shell-accent); background: var(--shell-active); }
+.studio-nav a[aria-current] { color: var(--shell-accent); background: var(--shell-active); }
+.studio-head-actions { margin-left: auto; gap: 9px; }
+.studio-upload { gap: 7px; border: 1px solid var(--shell-border); color: var(--shell-ink); }
+.studio-theme { justify-content: center; width: 40px; }
+.studio-shell :focus-visible { outline: 2px solid var(--shell-accent); outline-offset: 3px; }
+.studio-skip { position: fixed; left: 10px; top: -80px; z-index: 100; background: var(--shell-panel); padding: 12px; }
+.studio-skip:focus { top: 8px; }
+.studio-loading { padding: 36px; text-align: center; color: var(--shell-muted); }
+.studio-legacy { background: var(--shell-bg); color: var(--shell-ink); }
+.studio-shell main:focus { outline: none; }
+@media (max-width: 660px) {
+  .studio-header { flex-wrap: wrap; padding: 10px 14px 8px; column-gap: 6px; row-gap: 7px; }
+  .studio-brand { font-size: 18px; }
+  .studio-mark { width: 32px; height: 32px; }
+  .studio-nav { order: 3; width: 100%; }
+  .studio-nav a { flex: 1; min-height: 34px; text-align: center; padding: 7px 6px; }
+  .studio-upload { padding-inline: 9px; }
+  .studio-head-actions { gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-shell *, .studio-shell *::before, .studio-shell *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Adapt the original estimating pages' existing Tailwind palette to the active theme. */
+.studio-shell[data-theme="light"] .studio-legacy {
+  --studio-slate-950: 241 245 245; --studio-slate-900: 255 255 255; --studio-slate-800: 214 225 225;
+  --studio-slate-700: 177 195 195; --studio-slate-600: 105 125 129; --studio-slate-500: 78 101 105;
+  --studio-slate-400: 73 96 101; --studio-slate-300: 55 78 84; --studio-slate-200: 36 57 64;
+  --studio-slate-100: 24 44 50; --studio-slate-50: 15 36 40;
+}
+.studio-shell[data-theme="light"] .studio-legacy :is(.text-sky-300,.text-sky-400,.text-cyan-300,.text-cyan-400) { color: #076868; }
+.studio-shell[data-theme="light"] .studio-legacy :is(.text-emerald-300,.text-emerald-400,.text-green-400) { color: #146344; }
+.studio-shell[data-theme="light"] .studio-legacy :is(.text-amber-300,.text-amber-400,.text-yellow-400) { color: #865111; }
+.studio-shell[data-theme="light"] .studio-legacy :is(.text-rose-200,.text-rose-300,.text-rose-400,.text-red-400) { color: #982f48; }
+.studio-shell[data-theme="light"] .studio-legacy :is(.text-purple-300,.text-purple-400,.text-indigo-300,.text-indigo-400) { color: #5842a1; }
+.studio-shell[data-theme="light"] .studio-legacy .bg-clip-text { background-image: linear-gradient(110deg,#164954,#0b7067); }
+.studio-shell[data-theme="light"] .studio-legacy .text-white.font-bold.bg-sky-500,
+.studio-shell[data-theme="light"] .studio-legacy .from-sky-500.to-cyan-500 { background: #0b7067; color: #fff; }

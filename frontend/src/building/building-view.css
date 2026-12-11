@@ -1,0 +1,224 @@
+.bview {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  color: var(--cad-ink);
+}
+.bview-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.bview-card,
+.bview-settings,
+.bview-download {
+  min-width: 0;
+  background: var(--cad-panel);
+  border: 1px solid var(--cad-border);
+  border-radius: 12px;
+  box-shadow: var(--cad-shadow);
+}
+.bview-card { overflow: hidden; }
+.bview-card > header,
+.bview-card > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 10px 14px;
+}
+.bview-card > header { min-height: 47px; border-bottom: 1px solid var(--cad-line); }
+.bview h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--cad-ink);
+  font-size: 15px;
+  font-weight: 650;
+}
+.bview h3 svg { color: var(--cad-accent); }
+.bview-card > header > span,
+.bview-inline,
+.bview-card > footer {
+  font-size: 12px;
+  color: var(--cad-muted);
+}
+.bview-inline { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.bview-inline input { accent-color: var(--cad-accent); }
+.bview-card > footer { min-height: 37px; border-top: 1px solid var(--cad-line); }
+.bview-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(310px, 52vh, 620px);
+  overflow: hidden;
+  background: var(--cad-subtle);
+}
+.bview-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.bview-plan { background: var(--cad-panel); }
+.bview-plan canvas { cursor: grab; }
+.bview-plan canvas:active { cursor: grabbing; }
+.bview canvas:focus-visible { outline: 2px solid var(--cad-accent); outline-offset: -3px; }
+.bview-tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 7px;
+  border: 1px solid var(--cad-border);
+  background: var(--cad-panel);
+  box-shadow: var(--cad-shadow);
+}
+.bview-tools button,
+.bview-tools select {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 32px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--cad-panel);
+  color: var(--cad-ink);
+  font-size: 12px;
+}
+.bview-tools button:hover,
+.bview-tools select:hover { background: var(--cad-accent-wash); }
+.bview-empty {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  padding: 20px;
+  text-align: center;
+  color: var(--cad-muted);
+}
+.bview-empty strong { color: var(--cad-ink); }
+.bview-empty p { max-width: 34ch; }
+.bview-settings { padding: clamp(14px, 2vw, 22px); }
+.bview-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 8px;
+}
+.bview-fields label,
+.bview-region,
+.bview-download label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--cad-muted);
+}
+.bview-settings :is(input, select),
+.bview-download select {
+  width: 100%;
+  min-width: 0;
+  min-height: 37px;
+  padding: 6px 9px;
+  border: 1px solid var(--cad-border);
+  border-radius: 6px;
+  color: var(--cad-ink);
+  background: var(--cad-panel);
+  font-size: 13px;
+}
+.bview-fields input { font-variant-numeric: tabular-nums; }
+.bview-settings > p,
+.bview-mapping li { color: var(--cad-muted); font-size: 12px; }
+.bview-region { max-width: 420px; margin-top: 14px; }
+.bview-mapping { margin-top: 14px; border-top: 1px solid var(--cad-line); }
+.bview-mapping summary { padding-top: 11px; font-size: 13px; font-weight: 600; }
+.bview-mapping summary span { color: var(--cad-muted); font-weight: 450; }
+.bview-mapping ul { list-style: disc; padding-inline-start: 20px; margin: 8px 0 0; }
+.bview-layers {
+  display: grid;
+  gap: 0 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 8px;
+  max-height: 350px;
+  overflow: auto;
+}
+.bview-layers label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(125px, .8fr);
+  align-items: center;
+  gap: 10px;
+  padding-block: 6px;
+  border-top: 1px solid var(--cad-line);
+}
+.bview-layers label span { overflow-wrap: anywhere; font-size: 13px; }
+.bview-layers label i { display: inline-block; width: 9px; height: 9px; margin-inline-end: 6px; border-radius: 2px; }
+.bview-download { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
+.bview-download button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 37px;
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--cad-on-accent);
+  background: var(--cad-accent);
+  font-weight: 600;
+}
+.bview-download button:hover { background: var(--cad-accent-strong); }
+.bview-download p { color: var(--cad-warn); }
+@media (max-width: 760px) {
+  .bview-pair,
+  .bview-layers { grid-template-columns: minmax(0, 1fr); }
+  .bview-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bview-stage { height: clamp(270px, 52vw, 420px); }
+}
+@media (max-width: 400px) {
+  .bview-fields { gap: 8px; }
+  .bview-download { align-items: stretch; flex-direction: column; }
+}
+.bview-storeys {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 12px 0 8px;
+}
+.bview-storeys label:first-child { display: grid; gap: 5px; font-size: 12px; color: var(--cad-muted); font-weight: 550; }
+.bview-storeys .bview-inline { min-height: 37px; }
+.bview-storeys input[type=checkbox] { width: 15px; min-height: 0; height: 15px; }
+
+.element-location:not([open]) { display: none; }
+.element-location[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(1240px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid var(--cad-border);
+  border-radius: 14px;
+  background: var(--cad-panel);
+}
+.element-location::backdrop { background: rgba(8, 12, 20, .7); }
+.element-location > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.element-location h2 { overflow-wrap: anywhere; font-size: 1.05rem; font-weight: 650; }
+.element-location header p { color: var(--cad-muted); font-size: .85rem; }
+.element-location .bview-tools button:first-child { padding-inline: 8px; }
+@media (min-width: 761px) {
+  .element-location .bview-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .element-location .bview-stage { height: clamp(200px, 32vh, 310px); }
+}
