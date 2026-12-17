@@ -277,10 +277,3 @@ npm run preview -- --host 127.0.0.1
 
 For a static production host, configure the host's reverse proxy to forward `/api` to FastAPI.
 
-## Project review
-
-See [PROJECT_REVIEW.md](PROJECT_REVIEW.md) for the original findings, changes, test coverage and remaining work.
-
-## License
-
-Add a license for this project (for example, an MIT `LICENSE` file) and reference it here.
