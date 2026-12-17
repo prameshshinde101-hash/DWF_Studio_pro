@@ -41,15 +41,15 @@ Open a DWG, DXF, DWF or DWFx file to inspect the reconstructed building next to 
 ## Quick start
 
 ```sh
-git clone https://github.com/<your-username>/DWF-Studio-pro-.git
+git clone https://github.com/<prameshshinde101-hash>/DWF-Studio-pro-.git
 cd DWF-Studio-pro-/backend
 python3 -m venv "$HOME/.venvs/dwf-studio"
 . "$HOME/.venvs/dwf-studio/bin/activate"
 python -m pip install -r requirements.txt
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
 ```
 
-Then open <http://127.0.0.1:8000/studio/>.
+
 
 ## Run locally
 
@@ -63,7 +63,7 @@ The verified development environment used Python 3.13 and Node 24. For faster de
 
 ### CAD service
 
-Start the service from the `backend` directory (see [Quick start](#quick-start)). The included frontend build is served by this service at <http://127.0.0.1:8000/studio/>.
+Start the service from the `backend` directory (see [Quick start](#quick-start)). The included frontend build is served by this service at 
 
 The standalone `dwf-ai-reader.html` file also uses this workspace when you select a drawing, so start the CAD service before using it.
 
@@ -89,7 +89,7 @@ npm ci --no-bin-links
 npm run dev
 ```
 
-Visit <http://localhost:5173>. API documentation is available at <http://127.0.0.1:8000/docs>.
+
 
 > [!NOTE]
 > On Windows, create a local environment with `py -m venv .venv` and activate it with `.venv\Scripts\activate`. If the project folder contains an older `venv` or `node_modules` directory, build a fresh environment from the manifests.
@@ -215,7 +215,7 @@ Check the drawing scale and **Building area** before using quantities, especiall
 
 ## API
 
-Interactive documentation is served at <http://127.0.0.1:8000/docs>.
+
 
 | Endpoint | Description |
 | --- | --- |
