@@ -269,11 +269,4 @@ npm run test:modeler
 npm run build
 ```
 
-To preview the production bundle with the API running:
-
-```sh
-npm run preview -- --host 127.0.0.1
-```
-
-For a static production host, configure the host's reverse proxy to forward `/api` to FastAPI.
 
