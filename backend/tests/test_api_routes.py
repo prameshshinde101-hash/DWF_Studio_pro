@@ -1,5 +1,7 @@
 """Regression tests for HTTP routing, drawing isolation, and missing projects."""
 import tempfile
+import gzip
+import json
 import unittest
 from contextlib import ExitStack
 from io import BytesIO
@@ -122,3 +124,25 @@ class ApiRoutesTests(unittest.TestCase):
         project = self.client.get("/api/v1/projects/" + location.rsplit("/", 1)[1]).json()
         self.assertEqual(project["name"], "plate.dxf")
         self.assertEqual(project["is_demo"], 0)
+
+    def test_upload_recreates_missing_storage_and_reopens_geometry(self):
+        with tempfile.TemporaryDirectory() as root:
+            storage = Path(root) / "missing" / "uploads"
+            with patch.object(settings, "UPLOAD_DIR", str(storage)):
+                saved = self.client.post("/api/v1/projects/upload", files={"file": ("plate.dxf", SAMPLE.read_bytes())})
+                self.assertEqual(saved.status_code, 200, saved.text[:300])
+                project_id = saved.json()["project"]["id"]
+                self.assertTrue(storage.is_dir())
+                self.assertEqual(len(list(storage.glob("*.dxf"))), 1)
+                caches = list(storage.glob("*.geometry.json.gz"))
+                self.assertEqual(len(caches), 1)
+                geometry = self.client.get("/api/v1/projects/" + project_id + "/geometry")
+                self.assertEqual(geometry.status_code, 200, geometry.text[:300])
+                self.assertTrue(geometry.json()["layers"])
+                self.assertEqual(json.loads(gzip.decompress(caches[0].read_bytes())), geometry.json())
+                legacy = caches[0].with_suffix("")
+                legacy.write_bytes(gzip.decompress(caches[0].read_bytes()))
+                caches[0].unlink()
+                reopened = self.client.get("/api/v1/projects/" + project_id + "/geometry")
+                self.assertEqual(reopened.status_code, 200)
+                self.assertEqual(reopened.json(), geometry.json())

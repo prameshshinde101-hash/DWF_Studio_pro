@@ -1,0 +1,22 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Local data
+backend/dwf_ai.db
+backend/uploads/
+*.db
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+._*
+.DS_Store

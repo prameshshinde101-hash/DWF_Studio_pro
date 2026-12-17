@@ -1,4 +1,5 @@
 import uuid
+import gzip
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlencode
@@ -22,9 +23,13 @@ from starlette.concurrency import run_in_threadpool
 
 router = APIRouter()
 
+def save_geometry(path: Path, geometry: bytes):
+    path.write_bytes(gzip.compress(geometry, compresslevel=1, mtime=0))
+
 def save_upload(file: UploadFile, path: Path, limit: int = 32 * 1024 * 1024) -> int:
     stored = 0
     try:
+        path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("wb") as target:
             while chunk := file.file.read(256 * 1024):
                 stored += len(chunk)
@@ -183,13 +188,13 @@ async def upload_dwf_file(
         project_id = "proj_" + uuid.uuid4().hex
         file_id = "file_" + uuid.uuid4().hex
         file_path = Path(settings.UPLOAD_DIR) / (file_id + ext)
-        cache_path = file_path.with_suffix(".geometry.json")
+        cache_path = file_path.with_suffix(".geometry.json.gz")
         try:
             file_size = await run_in_threadpool(save_upload, file, file_path, limit)
             if not file_size:
                 raise HTTPException(400, "This drawing is empty.")
             geometry = await cad.parse_for_request(file_path, request)
-            await run_in_threadpool(cache_path.write_bytes, geometry)
+            await run_in_threadpool(save_geometry, cache_path, geometry)
             project = Project(id=project_id, name=filename, building_type=building_type,
                               description=f"Drawing geometry imported from {filename}.",
                               location=location, quality_level=quality_level, num_floors=0,
@@ -228,7 +233,15 @@ async def get_project_geometry(request: Request, project: Project = Depends(requ
     if not source:
         raise HTTPException(404, "No source drawing is available. Upload the original file to open its geometry.")
     path = Path(source.file_path)
+    if not path.is_absolute():
+        path = cad.BACKEND_DIR / path
     # Only imports written by the measured-geometry upload path have this cache.
+    compressed_cache = path.with_suffix(".geometry.json.gz")
+    if project.status == "Imported" and compressed_cache.is_file():
+        def read_geometry():
+            with gzip.open(compressed_cache, "rb") as cache:
+                return cache.read()
+        return cad.geometry_response(await run_in_threadpool(read_geometry))
     cache_path = path.with_suffix(".geometry.json")
     if project.status == "Imported" and cache_path.is_file():
         return cad.geometry_response(await run_in_threadpool(cache_path.read_bytes))

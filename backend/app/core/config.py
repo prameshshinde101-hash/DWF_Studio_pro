@@ -1,5 +1,8 @@
 import os
+from pathlib import Path
 from typing import List
+
+BACKEND_DIR = Path(__file__).resolve().parents[2]
 
 class Settings:
     PROJECT_NAME: str = "AI-Based DWF Reader"
@@ -14,7 +17,9 @@ class Settings:
     AI_MODEL: str = os.getenv("AI_MODEL", "gpt-4o-mini")
     
     # Upload storage
-    UPLOAD_DIR: str = os.getenv("UPLOAD_DIR", "./uploads")
+    UPLOAD_DIR: str = str((BACKEND_DIR / os.getenv(
+        "UPLOAD_DIR", str(Path.home() / ".local" / "share" / "dwf-studio" / "uploads")
+    )).resolve())
     
     # CORS
     BACKEND_CORS_ORIGINS: List[str] = [

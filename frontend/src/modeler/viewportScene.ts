@@ -20,6 +20,7 @@ export class ViewportScene {
   private readonly observer: ResizeObserver;
   private readonly bounds = new Box3();
   private model: Group | null = null;
+  private highlight: Group | null = null;
   private outlines = new Group();
   private grid: GridHelper | null = null;
   private theme: 'light' | 'dark' = 'light';
@@ -113,6 +114,27 @@ export class ViewportScene {
     this.render();
   }
 
+  setHighlight(group: Group | null) {
+    if (this.highlight) {
+      this.scene.remove(this.highlight);
+      disposeModelGroup(this.highlight);
+    }
+    this.highlight = group;
+    if (group) this.scene.add(group);
+    this.render();
+  }
+
+  focusHighlight() {
+    if (!this.highlight) return;
+    const bounds = new Box3().setFromObject(this.highlight);
+    if (!bounds.isEmpty()) {
+      const sphere = bounds.getBoundingSphere(new Sphere());
+      const modelSpan = this.bounds.getSize(new Vector3()).length();
+      sphere.radius = Math.max(sphere.radius, modelSpan * 0.025);
+      this.fitSphere(sphere, this.camera.position.clone().sub(this.controls.target));
+    }
+  }
+
   setWireframe(wireframe: boolean) {
     this.model?.children.forEach(child => {
       if (child instanceof Mesh && child.material instanceof MeshStandardMaterial) child.material.wireframe = wireframe;
@@ -123,6 +145,10 @@ export class ViewportScene {
 
   fit(direction = this.camera.position.clone().sub(this.controls.target)) {
     const sphere = this.bounds.isEmpty() ? new Sphere(new Vector3(), 60) : this.bounds.getBoundingSphere(new Sphere());
+    this.fitSphere(sphere, direction);
+  }
+
+  private fitSphere(sphere: Sphere, direction: Vector3) {
     const radius = Math.max(sphere.radius, 1e-8);
     if (direction.lengthSq() === 0) direction.copy(directions.iso);
     const vertical = this.camera.fov * Math.PI/360;
@@ -175,6 +201,7 @@ export class ViewportScene {
     this.controls.removeEventListener('change', this.render);
     this.controls.dispose();
     if (this.model) disposeModelGroup(this.model);
+    if (this.highlight) disposeModelGroup(this.highlight);
     disposeModelGroup(this.outlines);
     this.grid?.dispose();
     const canvas = this.renderer.domElement;
