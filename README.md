@@ -41,13 +41,16 @@ Open a DWG, DXF, DWF or DWFx file to inspect the reconstructed building next to 
 ## Quick start
 
 ```sh
-git clone https://github.com/<prameshshinde101-hash>/DWF-Studio-pro-.git
-cd DWF-Studio-pro-/backend
+git clone https://github.com/prameshshinde101-hash/DWF_Studio_pro.git
+cd DWF_Studio_pro/backend
 python3 -m venv "$HOME/.venvs/dwf-studio"
 . "$HOME/.venvs/dwf-studio/bin/activate"
 python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 ```
+
+Open http://127.0.0.1:8000/studio/ in a WebGL-capable browser. Press Ctrl+C in the terminal to stop the service.
 
 
 
@@ -63,7 +66,7 @@ The verified development environment used Python 3.13 and Node 24. For faster de
 
 ### CAD service
 
-Start the service from the `backend` directory (see [Quick start](#quick-start)). The included frontend build is served by this service at 
+Start the service from the `backend` directory (see [Quick start](#quick-start)). The included frontend build is served by this service at  http://127.0.0.1:8000/studio/.
 
 The standalone `dwf-ai-reader.html` file also uses this workspace when you select a drawing, so start the CAD service before using it.
 
