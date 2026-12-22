@@ -50,8 +50,6 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 ```
 
-Open http://127.0.0.1:8000/studio/ in a WebGL-capable browser. Press Ctrl+C in the terminal to stop the service.
-
 
 
 ## Run locally
